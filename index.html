@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Natasya 🎂</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- PAGE 1: MATRIX COUNTDOWN -->
+    <section id="page1" class="page active">
+      <canvas id="matrix-canvas"></canvas>
+      <div id="countdown-display" class="center-stage">
+        <span id="count-number" class="count-num">3</span>
+      </div>
+      <div id="words-display" class="center-stage hidden">
+        <span id="word-text" class="word-reveal"></span>
+      </div>
+    </section>
+
+    <!-- PAGE 2: GIFT + BOOK -->
+    <section id="page2" class="page hidden">
+      <canvas id="stars-canvas"></canvas>
+
+      <!-- Gift -->
+      <div id="gift-wrapper" class="center-stage">
+        <div id="gift-box">
+          <div class="gift-lid">
+            <div class="gift-ribbon-h"></div>
+            <div class="gift-bow-left"></div>
+            <div class="gift-bow-right"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+          </div>
+          <p class="gift-hint">Klik ya buat buka 🎁</p>
+        </div>
+      </div>
+
+      <!-- Book Scene -->
+      <div id="book-scene" class="hidden">
+        <!-- Greeting card -->
+        <div id="greeting-card">
+          <p id="greeting-text" class="greeting-message"></p>
+          <span class="card-hearts">💕</span>
+        </div>
+
+        <!-- The book -->
+        <div id="book-stage">
+          <div id="book-shadow"></div>
+          <div id="page-right-static" class="book-page-static"></div>
+          <div id="current-page" class="book-page-current">
+            <div id="current-page-front" class="page-face face-front"></div>
+            <div id="current-page-back" class="page-face face-back"></div>
+          </div>
+          <div id="page-num-label" class="page-num-label"></div>
+          <button id="btn-prev" class="nav-btn nav-prev" disabled>
+            &#8592;
+          </button>
+          <button id="btn-next" class="nav-btn nav-next">&#8594;</button>
+          <div id="dots" class="dots-row"></div>
+        </div>
+
+        <!-- Music player (controls only — no file upload) -->
+        <div id="music-player">
+          <div class="music-row1">
+            <span class="music-icon">🎵</span>
+            <span class="music-label" id="music-label">Memuat musik…</span>
+          </div>
+          <div class="music-row2">
+            <button id="btn-play" onclick="togglePlay()">▶</button>
+            <input
+              type="range"
+              id="music-seek"
+              value="0"
+              min="0"
+              max="100"
+              step="0.1"
+              oninput="seekAudio(this.value)"
+            />
+            <span id="music-time">0:00</span>
+            <input
+              type="range"
+              id="music-vol"
+              value="70"
+              min="0"
+              max="100"
+              oninput="setVol(this.value)"
+            />
+            <span>🔊</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
